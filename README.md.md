@@ -14,9 +14,15 @@ No complex setups. Optimized via Vite. Just open and explore.
 
 ## 🎬 Demo
 
-1. Open the application via your local development server (see [Setup](#-setup)).
+1. Open the application via your local development server (see [SkyWise](https://sky-wiseadri.vercel.app/)).
 2. Allow geolocation access when prompted.
 3. Start tracking the stars and monitoring real-time atmospheric shifts! 🔭
+
+---
+
+## 🎬 Credits
+1. Instagram-[@i_am.adri11](https://www.instagram.com/i_am.adri11/#)
+2. GitHub-[adri-vibecode](https://github.com/adri-vibecode)
 
 ---
 
