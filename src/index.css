@@ -1,0 +1,513 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Iceland&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@font-face {
+  font-family: 'TAN Mon Cheri';
+  src: url('./assets/fonts/TAN-MON_CHERI-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/woff/OpenDyslexic-Regular.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/ttf/OpenDyslexic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/woff/OpenDyslexic-Bold.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/ttf/OpenDyslexic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* ================================================================
+     THREE LUXURY PALETTES — mapped one-to-one onto biomes.
+     Each biome uses: --base (30%, primary readable text), --accent
+     (10%, the palette's signature pop color), --accent2 (a second
+     palette color for secondary emphasis/highlights — these palettes
+     are 6-color systems, not flat 2-tone, so each biome pulls 3 of
+     its 6 swatches into actual UI use rather than reducing to one hue).
+     Canvas (60%) stays the shared dark atmosphere everywhere.
+     ================================================================ */
+  --color-canvas: #060c1f;
+
+  /* Fallback (persistent chrome: dock, search, loading screen) */
+  --color-base:    #f2ede1;   /* Ivory Silk (Emerald Dynasty 04) */
+  --color-base-70: rgba(242,237,225,.82);
+  --color-accent:  #d8c08a;   /* Champagne Gold (Emerald Dynasty 03) */
+  --color-accent2: #0a5e4e;   /* Emerald Palace (Emerald Dynasty 01) */
+
+  /* ---- EMERALD DYNASTY — regal green/gold ---- */
+  --emerald-base:    #f2ede1;  /* Ivory Silk */
+  --emerald-base-70: rgba(242,237,225,.82);
+  --emerald-accent:  #d8c08a;  /* Champagne Gold */
+  --emerald-accent2: #2fcfa8;  /* brightened Emerald Palace, lifted for on-dark legibility */
+  --emerald-deep:    #093b33;  /* Forest Depth */
+
+  /* ---- VOLCANIC INTENSITY — fire/ember/stone ---- */
+  --volcanic-base:    #f2f1ee;  /* Ash White */
+  --volcanic-base-70: rgba(242,241,238,.82);
+  --volcanic-accent:  #ff6a36;  /* brightened Lava Orange, lifted for on-dark legibility */
+  --volcanic-accent2: #ff9a3d;  /* Burnt Ember, brightened */
+  --volcanic-cold:    #5fc9ff;  /* NOT in the source palette — intentionally added per
+                                   instruction: cold temperatures must read blue even
+                                   inside the warm Volcanic biome, since hot/cold is a
+                                   data-driven state, not a fixed brand color */
+
+  /* ---- FUTURISTIC ELEGANCE — violet/indigo/solar ---- */
+  --future-base:    #f6f2e8;  /* Porcelain */
+  --future-base-70: rgba(246,242,232,.82);
+  --future-accent:  #ff7a00;  /* Solar Flare */
+  --future-accent2: #8fa7ff;  /* Horizon Blue, brightened */
+  --future-violet:  #7d5fd9;  /* brightened Cosmic Violet */
+
+  /* Per-biome assignment — each biome gets a genuinely distinct accent
+     pairing so adjacent sections never feel like palette repeats, while
+     keeping the thematically correct base hue (fire=heat, green=clean
+     air, violet/solar=cosmic/futuristic).
+
+     IMPORTANT: Hero (biome-0) and AQI (biome-1) sit within the GLSL sky
+     shader's bright sunrise/daytime color range (see AtmosphericWorld.jsx
+     getSkyColor — roughly RGB 0.45-0.98 at these scroll positions). Light
+     text is illegible there, so these two biomes use DARK text instead,
+     matching the rule "avoid bright colors in bright biomes, use dark
+     colors". From Temp (biome-2) onward the shader sky progressively
+     darkens toward storm/night/aurora, so light text is correct there. */
+  --hero-base:    #1a1404;    --hero-base-70:    rgba(26,20,4,.82);     --hero-accent:    #6b2d00;     --hero-accent2:    #3a1f6e;
+  --aqi-base:     #06241c;    --aqi-base-70:     rgba(6,36,28,.82);     --aqi-accent:      #0a5e4e;     --aqi-accent2:     #5c4413;
+  --temp-base:    var(--volcanic-base);  --temp-base-70:    var(--volcanic-base-70);  --temp-accent:     var(--volcanic-accent);   --temp-accent2:    var(--future-accent2);
+  --rain-base:    var(--emerald-base);   --rain-base-70:    var(--emerald-base-70);   --rain-accent:     var(--future-accent2);    --rain-accent2:    var(--emerald-accent2);
+  --hourly-base:  var(--volcanic-base);  --hourly-base-70:  var(--volcanic-base-70);  --hourly-accent:   var(--volcanic-accent2);  --hourly-accent2:  var(--emerald-accent2);
+  --weekly-base:  var(--emerald-base);   --weekly-base-70:  var(--emerald-base-70);   --weekly-accent:   var(--volcanic-accent2);  --weekly-accent2:  var(--emerald-accent);
+  --wind-base:    var(--future-base);    --wind-base-70:    var(--future-base-70);    --wind-accent:     var(--emerald-accent2);   --wind-accent2:    var(--future-accent2);
+  --aurora-base:  var(--future-base);    --aurora-base-70:  var(--future-base-70);    --aurora-accent:   var(--future-violet);     --aurora-accent2:  var(--emerald-accent2);
+
+  /* 3D canvas palette only — never applied to text/UI */
+  --sky-gold:    #f4a853;
+  --sky-blue:    #4db8ff;
+  --sky-deep:    #1a3a6e;
+  --sky-night:   #060c1f;
+  --sky-storm:   #2d3561;
+  --sky-snow:    #e8f4fd;
+  --sky-aurora:  #00ffb3;
+  --volt:        #c2f84f;
+  --ember:       #ff6b35;
+
+  --font-display: 'Orbitron', 'Space Grotesk', sans-serif;
+  --font-body:    'OpenDyslexic', 'Inter', sans-serif;
+  --font-mono:    'OpenDyslexic', 'JetBrains Mono', monospace;
+
+  --ease-expo:   cubic-bezier(.16,1,.3,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-base);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+body { min-height: 100vh; overflow-x: hidden; }
+
+button, input {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--color-base);
+}
+a { text-decoration: none; color: inherit; }
+img, canvas { display: block; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 2px; opacity: .4; }
+
+#canvas-root { position: fixed; inset: 0; z-index: 0; }
+#scroll-content { position: relative; z-index: 1; pointer-events: none; }
+#scroll-content .interactive { pointer-events: all; }
+
+/* ── Typography — Orbitron display, larger scale throughout ────── */
+/* ── ShinyText effect ─────────────────────────────────────── */
+.shiny-text-wrapper { isolation: isolate; }
+.shiny-text-glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255,255,255,0.55) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shiny-sweep linear infinite;
+  pointer-events: none;
+  border-radius: inherit;
+  mix-blend-mode: screen;
+}
+@keyframes shiny-sweep {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ── Site title & purpose (hero, top of page) ────────────── */
+.site-title {
+  font-family: 'TAN Mon Cheri', var(--font-display), serif;
+  font-size: clamp(52px, 10vw, 130px);
+  line-height: 1;
+  color: var(--color-accent);
+  text-shadow: 0 0 50px color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+.site-purpose {
+  font-family: var(--font-body);
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 500;
+  color: var(--color-base-70);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Iceland font — exact embed/class as provided */
+.iceland-regular {
+  font-family: "Iceland", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  letter-spacing: .08em;
+}
+
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 11vw, 150px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.01em;
+  color: var(--color-base);
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 7vw, 92px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.005em;
+  color: var(--color-base);
+}
+.display-md {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4.5vw, 58px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-base);
+}
+.label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-family: var(--font-display);
+}
+.body-text { color: var(--color-base); font-size: 18px; line-height: 1.7; }
+.body-text-secondary { color: var(--color-base-70); font-size: 16px; line-height: 1.65; }
+.mono { font-family: var(--font-mono); color: var(--color-base); }
+.accent-text { color: var(--color-accent); font-weight: 700; }
+.accent2-text { color: var(--color-accent2); font-weight: 700; }
+
+/* Glow effects, tied to each biome's own accent via cascade */
+.glow-white  { text-shadow: 0 0 30px color-mix(in srgb, var(--color-base) 55%, transparent), 0 0 60px color-mix(in srgb, var(--color-base) 30%, transparent); }
+.glow-blue   { text-shadow: 0 0 40px color-mix(in srgb, var(--color-accent) 65%, transparent), 0 0 80px color-mix(in srgb, var(--color-accent) 35%, transparent); }
+.glow-aurora { text-shadow: 0 0 40px color-mix(in srgb, var(--color-accent) 65%, transparent), 0 0 80px color-mix(in srgb, var(--color-accent) 35%, transparent); }
+
+/* ── Glass panels ─────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg, rgba(6,12,31,.6));
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 16px;
+  color: var(--color-base);
+}
+
+/* ── Dock navigation ──────────────────────────────────────── */
+/* dock moved to bottom of file */
+.dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all .22s var(--ease-expo);
+  position: relative;
+}
+.dock-item:hover { background: color-mix(in srgb, var(--color-accent) 14%, transparent); transform: translateY(-8px) scale(1.1); }
+.dock-item.active { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
+.dock-icon { font-size: 22px; line-height: 1; transition: transform .22s var(--ease-expo); }
+.dock-item:hover .dock-icon { transform: scale(1.15); }
+.dock-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--color-base-70);
+  white-space: nowrap;
+  font-family: var(--font-display);
+}
+.dock-item:hover .dock-label, .dock-item.active .dock-label { color: var(--color-accent); }
+.dock-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(6,12,31,.95);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-base);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.dock-item:hover .dock-tooltip { opacity: 1; }
+
+/* ── Biome sections ───────────────────────────────────────── */
+.biome {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#biome-0 { --color-base: var(--hero-base); --color-base-70: var(--hero-base-70); --color-accent: var(--hero-accent); --color-accent2: var(--hero-accent2); --glass-bg: rgba(255,250,240,.62); }
+#biome-1 { --color-base: var(--aqi-base);  --color-base-70: var(--aqi-base-70);  --color-accent: var(--aqi-accent);  --color-accent2: var(--aqi-accent2);  --glass-bg: rgba(245,250,248,.62); }
+#biome-2 { --color-base: var(--temp-base);    --color-base-70: var(--temp-base-70);    --color-accent: var(--temp-accent);    --color-accent2: var(--temp-accent2); }
+#biome-3 { --color-base: var(--rain-base);    --color-base-70: var(--rain-base-70);    --color-accent: var(--rain-accent);    --color-accent2: var(--rain-accent2); }
+#biome-4 { --color-base: var(--hourly-base);  --color-base-70: var(--hourly-base-70);  --color-accent: var(--hourly-accent);  --color-accent2: var(--hourly-accent2); }
+#biome-5 { --color-base: var(--weekly-base);  --color-base-70: var(--weekly-base-70);  --color-accent: var(--weekly-accent);  --color-accent2: var(--weekly-accent2); }
+#biome-6 { --color-base: var(--wind-base);    --color-base-70: var(--wind-base-70);    --color-accent: var(--wind-accent);    --color-accent2: var(--wind-accent2); }
+#biome-7 { --color-base: var(--aurora-base);  --color-base-70: var(--aurora-base-70);  --color-accent: var(--aurora-accent);  --color-accent2: var(--aurora-accent2); }
+
+/* ── HUD metric cards — bigger ────────────────────────────── */
+.hud-metric {
+  padding: 16px 22px;
+  border-radius: 14px;
+  background: var(--glass-bg, rgba(6,12,31,.65));
+  border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
+  backdrop-filter: blur(20px);
+}
+.hud-value {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-base);
+}
+.hud-unit { font-size: 18px; color: var(--color-base-70); font-weight: 400; }
+.hud-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-top: 6px;
+  font-family: var(--font-display);
+}
+
+.aqi-crystal {
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: crystal-pulse 3s ease-in-out infinite;
+}
+@keyframes crystal-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s var(--ease-expo), transform .75s var(--ease-expo); }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── Loading screen ───────────────────────────────────────── */
+.loading-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--color-canvas);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 24px;
+  transition: opacity .8s ease;
+}
+.loading-screen.fade-out { opacity: 0; pointer-events: none; }
+.loading-logo {
+  font-family: var(--font-display);
+  font-size: 60px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--color-base);
+}
+.loading-bar-track { width: 220px; height: 3px; background: color-mix(in srgb, var(--color-accent) 22%, transparent); border-radius: 2px; overflow: hidden; }
+.loading-bar-fill { height: 100%; background: var(--color-accent); border-radius: 2px; animation: load-bar 2.5s var(--ease-expo) forwards; }
+@keyframes load-bar { from { width: 0; } to { width: 100%; } }
+.loading-text {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--color-base-70);
+  font-family: var(--font-display);
+}
+
+.orb-ring { position: absolute; border-radius: 50%; border: 1px solid currentColor; animation: spin-ring 8s linear infinite; }
+@keyframes spin-ring { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.fade-in-up { animation: fadeInUp .65s var(--ease-expo) forwards; }
+
+/* ── Search bar ───────────────────────────────────────────── */
+.search-result-name { color: var(--color-base); font-weight: 600; }
+.search-result-sub   { color: var(--color-base-70); }
+.search-result-coord { color: var(--color-base-70); font-family: var(--font-mono); }
+
+/* ── Social icon footer buttons ───────────────────────────── */
+.social-icon-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6,12,31,.5);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  color: var(--color-base);
+  transition: transform .22s var(--ease-spring), background .22s, border-color .22s, color .22s;
+}
+.social-icon-btn:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  transform: translateY(-3px) scale(1.08);
+}
+
+@media (max-width: 768px) {
+  .dock { gap: 4px; padding: 8px 10px; }
+  .dock-label { display: none; }
+  .dock-icon { font-size: 18px; }
+  html { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ── Scroll progress bar ──────────────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: 9000;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent2));
+  box-shadow: 0 0 10px var(--color-accent);
+  transform-origin: left center;
+  transition: width 0.1s linear;
+}
+
+/* ── CTA buttons ──────────────────────────────────────────── */
+.cta-btn {
+  padding: 13px 28px;
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  cursor: pointer;
+  border: none;
+  transition: box-shadow .25s ease;
+}
+.cta-btn--primary {
+  background: linear-gradient(135deg, var(--color-accent), color-mix(in srgb, var(--color-accent) 70%, var(--color-accent2)));
+  color: #06080f;
+  box-shadow: 0 4px 24px color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+.cta-btn--primary:hover {
+  box-shadow: 0 6px 36px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+.cta-btn--secondary {
+  background: var(--glass-bg, rgba(6,12,31,.5));
+  color: var(--color-base);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  backdrop-filter: blur(16px);
+}
+.cta-btn--secondary:hover {
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  box-shadow: 0 4px 24px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+/* ── Biome content overlays for readability ───────────────── */
+.biome-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Weekly forecast card upgrades ───────────────────────── */
+.forecast-card {
+  display: grid;
+  grid-template-columns: 110px 36px 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  margin-bottom: 10px;
+  border-radius: 16px;
+  cursor: default;
+  transition: transform .2s var(--ease-expo), box-shadow .2s;
+}
+.forecast-card:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 32px rgba(0,0,0,.35);
+}
+
+/* ── Dock — definitive centering fix ─────────────────────── */
+.dock {
+  position: fixed;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: max-content;
+  z-index: 300;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(6,12,31,.88);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 32%, transparent);
+  border-radius: 24px;
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  box-shadow: 0 8px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.04);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .forecast-card { grid-template-columns: 80px 30px 1fr auto; gap: 8px; padding: 12px 14px; }
+  .cta-btn { padding: 11px 20px; font-size: 13px; }
+  .site-title { font-size: clamp(44px, 14vw, 90px) !important; }
+}
